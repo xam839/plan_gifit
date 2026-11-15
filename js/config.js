@@ -2,12 +2,15 @@
    إعدادات المتجر — عدّل هنا بدون ما تلمس باقي الكود
    =========================================================== */
 window.STORE = {
-  name: "بتلة",
-  tagline: "ورود وهدايا تُقال بها المشاعر",
+  name: "حور الورود",
+  nameEn: "Hoor Alworod",
+  tagline: "ورد وهدايا تحكي عنك",
   // رقم الواتساب لاستقبال الطلبات (بالصيغة الدولية بدون + أو أصفار)
   whatsapp: "966500000000",
   phone: "0500000000",
   instagram: "https://instagram.com/",
+  snapchat: "https://snapchat.com/",
+  tiktok: "https://tiktok.com/",
   currency: "ر.س",
   deliveryFee: 25,
   freeDeliveryOver: 300,

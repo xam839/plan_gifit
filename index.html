@@ -3,65 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf7f2">
-  <meta name="description" content="متجر ورود وهدايا — بوكيهات، فازات، صناديق ورد، هدايا عيد الميلاد والفالنتاين مع توصيل في نفس اليوم.">
-  <title>بتلة | ورود وهدايا</title>
+  <meta name="theme-color" content="#faf7f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="حور الورود">
+  <meta name="description" content="حور الورود — بوكيهات، فازات، صناديق ورد، وهدايا لعيد الميلاد والفالنتاين والتخرّج والمواليد، مع توصيل في نفس اليوم.">
+  <meta property="og:title" content="حور الورود | Hoor Alworod">
+  <meta property="og:description" content="ورد وهدايا تحكي عنك — توصيل في نفس اليوم.">
+  <meta property="og:image" content="images/logo-full.png">
+  <title>حور الورود | ورد وهدايا</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
 </head>
-<body>
-  <div class="topbar" id="topbar"></div>
+<body class="loading">
+  <!-- شاشة البداية -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-in">
+      <svg class="splash-mark" viewBox="45 14 63 61">
+        <defs><linearGradient id="sm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c95a8c"/><stop offset=".55" stop-color="#df7d82"/><stop offset="1" stop-color="#f3ad7b"/></linearGradient></defs>
+        <path fill="url(#sm)" d="M 46.85 16.26 C 46.71 16.38 46.64 16.56 46.65 16.75 C 46.93 21.41 48.52 26.11 51.25 30.31 C 56.21 37.94 64.14 43.10 72.79 44.58 C 64.37 45.33 56.54 49.81 51.63 57.53 C 48.90 61.83 47.33 66.89 47.12 72.14 C 47.11 72.35 47.19 72.56 47.34 72.71 C 47.50 72.87 47.71 72.96 47.93 72.96 C 48.00 72.96 48.08 72.96 48.16 72.97 C 48.28 72.97 48.41 72.97 48.54 72.97 C 54.02 72.93 59.31 71.53 63.84 68.95 C 69.80 65.56 74.21 60.29 76.37 54.15 C 76.50 53.78 76.30 53.36 75.92 53.20 C 75.53 53.05 75.12 53.22 74.99 53.59 C 72.92 59.42 68.71 64.42 63.04 67.62 C 58.82 70.00 53.90 71.32 48.80 71.39 C 49.10 66.70 50.56 62.21 52.99 58.35 C 58.30 49.94 67.24 45.56 76.58 45.90 C 77.66 55.17 83.21 63.69 91.42 68.60 C 95.64 71.11 100.33 72.47 104.95 72.54 C 104.96 72.54 104.96 72.54 104.96 72.54 C 105.14 72.54 105.31 72.46 105.43 72.32 C 105.55 72.17 105.60 71.98 105.57 71.78 C 105.00 67.04 103.32 62.43 100.70 58.43 C 95.96 51.18 88.55 46.29 80.30 44.89 C 88.57 44.15 95.26 39.81 98.87 33.33 C 100.85 29.78 101.82 25.67 101.69 21.44 C 101.68 21.27 101.61 21.10 101.48 20.96 C 101.34 20.82 101.17 20.73 100.99 20.73 C 96.64 20.44 92.38 21.29 88.67 23.23 C 83.93 25.69 80.18 29.88 78.16 35.05 C 78.10 35.22 78.11 35.42 78.20 35.60 C 78.29 35.78 78.45 35.92 78.64 36 C 78.76 36.04 81.67 37.08 85.30 36.57 C 88.60 36.11 93.08 34.25 95.93 28.05 C 96.08 27.74 95.92 27.34 95.59 27.15 C 95.26 26.96 94.87 27.06 94.73 27.37 C 90.41 36.68 82.43 35.62 79.78 34.94 C 81.73 30.36 85.15 26.65 89.42 24.41 C 92.74 22.66 96.53 21.83 100.42 21.96 C 100.42 25.74 99.50 29.39 97.71 32.57 C 93.94 39.30 86.63 43.59 77.75 43.59 C 76.66 34.33 71.05 25.94 62.48 20.82 C 58.10 18.19 53.09 16.57 47.96 16.12 C 47.85 16.11 47.73 16.10 47.61 16.10 C 47.54 16.09 47.47 16.09 47.39 16.08 C 47.37 16.08 47.35 16.08 47.33 16.08 C 47.15 16.08 46.98 16.14 46.85 16.26 M 52.55 29.65 C 50.10 25.89 48.62 21.71 48.23 17.53 C 53.02 17.97 57.69 19.50 61.80 21.95 C 69.94 26.81 75.28 34.77 76.33 43.56 C 66.97 43.08 57.93 37.93 52.55 29.65 M 92.07 67.34 C 84.33 62.72 79.08 54.71 78.02 46 C 86.75 46.76 94.69 51.62 99.61 59.14 C 101.96 62.74 103.51 66.84 104.14 71.08 C 100.00 70.88 95.83 69.60 92.07 67.34 M 66.12 17.86 C 66.07 17.91 66.01 17.98 65.98 18.05 C 65.83 18.39 66.01 18.81 66.39 19 C 66.39 19.00 66.39 19.00 66.39 19.00 C 69.96 20.74 73.12 23.06 75.78 25.89 C 75.79 25.90 75.80 25.90 75.81 25.91 C 75.81 25.91 75.81 25.92 75.82 25.93 C 75.88 25.98 75.96 25.98 76.03 26.02 C 76.12 26.07 76.21 26.14 76.32 26.15 C 76.42 26.16 76.50 26.10 76.60 26.07 C 76.66 26.04 76.74 26.05 76.80 26.01 C 76.80 26.00 76.80 26 76.80 25.99 C 76.81 25.98 76.83 25.99 76.83 25.98 C 79.27 23.58 82.17 21.83 85.46 20.74 L 85.46 20.75 C 85.80 20.63 85.94 20.25 85.78 19.90 C 85.74 19.82 85.69 19.75 85.63 19.68 C 85.42 19.47 85.12 19.37 84.85 19.46 C 81.61 20.52 78.73 22.23 76.25 24.51 C 73.57 21.78 70.46 19.50 66.94 17.78 C 66.82 17.72 66.69 17.69 66.57 17.69 C 66.40 17.69 66.24 17.75 66.12 17.86 M 47.37 33.13 C 47.27 33.16 47.19 33.21 47.12 33.26 C 46.89 33.46 46.81 33.78 46.94 34.08 L 46.94 34.08 C 48.58 37.73 50.92 41.01 53.86 43.87 C 50.95 46.46 48.61 49.58 46.95 53.22 C 46.81 53.52 46.90 53.86 47.13 54.09 C 47.20 54.16 47.29 54.21 47.39 54.25 C 47.80 54.44 48.28 54.27 48.46 53.88 C 48.46 53.88 48.46 53.88 48.46 53.87 C 50.13 50.21 52.51 47.05 55.50 44.50 C 55.51 44.49 55.51 44.48 55.51 44.47 C 55.52 44.46 55.53 44.47 55.54 44.46 C 55.66 44.33 55.72 44.18 55.73 44.01 C 55.73 44.00 55.74 43.99 55.74 43.97 C 55.74 43.79 55.67 43.61 55.53 43.46 C 55.53 43.45 55.53 43.44 55.53 43.44 C 55.53 43.44 55.52 43.44 55.52 43.43 C 55.51 43.42 55.50 43.41 55.49 43.40 C 52.46 40.58 50.07 37.27 48.42 33.58 C 48.28 33.28 47.96 33.09 47.62 33.09 C 47.54 33.09 47.45 33.10 47.37 33.13 M 48.42 33.58 C 48.42 33.58 48.42 33.58 48.42 33.59ZM 101.70 36.60 C 100.55 39.79 98.73 42.60 96.30 44.95 C 96.30 44.95 96.30 44.97 96.29 44.98 C 96.29 44.98 96.28 44.98 96.28 44.98 C 96.23 45.03 96.24 45.11 96.21 45.18 C 96.17 45.27 96.12 45.35 96.13 45.45 C 96.13 45.55 96.20 45.64 96.25 45.73 C 96.28 45.80 96.28 45.88 96.33 45.94 C 96.34 45.94 96.35 45.94 96.35 45.94 C 96.36 45.95 96.36 45.97 96.37 45.98 C 99.12 48.59 101.33 51.67 102.96 55.12 C 103.14 55.49 103.55 55.67 103.88 55.53 C 103.96 55.49 104.02 55.44 104.08 55.39 C 104.26 55.20 104.30 54.89 104.17 54.61 L 104.17 54.61 C 102.57 51.20 100.40 48.17 97.75 45.53 C 100.07 43.15 101.83 40.37 102.96 37.21 C 103.05 36.95 102.96 36.65 102.76 36.45 C 102.70 36.39 102.62 36.33 102.55 36.30 C 102.44 36.25 102.34 36.23 102.24 36.23 C 102.00 36.23 101.78 36.36 101.70 36.60 M 102.96 55.12 L 102.96 55.12 M 77.93 64.21 C 77.86 64.25 77.78 64.23 77.72 64.29 C 77.71 64.30 77.72 64.30 77.71 64.31 C 77.71 64.32 77.69 64.32 77.68 64.32 C 75.09 67.19 71.91 69.46 68.21 71.05 C 68.21 71.05 68.21 71.05 68.21 71.05 L 68.21 71.05 C 67.82 71.22 67.64 71.68 67.82 72.08 C 67.86 72.17 67.92 72.25 67.99 72.32 C 68.21 72.55 68.56 72.63 68.87 72.5 L 68.86 72.5 C 72.52 70.91 75.67 68.67 78.29 65.91 C 81.10 68.71 84.33 70.95 87.91 72.51 C 88.20 72.64 88.52 72.56 88.71 72.34 C 88.77 72.28 88.82 72.20 88.85 72.11 C 88.99 71.73 88.79 71.28 88.41 71.11 C 84.80 69.53 81.56 67.25 78.78 64.34 C 78.78 64.33 78.76 64.33 78.75 64.32 C 78.75 64.32 78.75 64.31 78.74 64.30 C 78.68 64.25 78.60 64.25 78.53 64.22 C 78.42 64.17 78.33 64.10 78.23 64.10 C 78.22 64.10 78.22 64.10 78.22 64.10 C 78.11 64.10 78.03 64.17 77.93 64.21 "/>
+      </svg>
+      <img class="splash-word" src="images/logo-word.svg" alt="">
+      <div class="splash-en">Hoor Alworod</div>
+      <div class="splash-bar"><i></i></div>
+    </div>
+  </div>
 
-  <header class="header">
+  <header class="header" id="header">
     <div class="wrap header-in">
-      <button class="icon-btn only-mobile" id="menuBtn" aria-label="القائمة">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-      </button>
-      <a href="#/" class="logo" id="logo"></a>
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+      <a href="#/" class="brand" aria-label="حور الورود — الرئيسية">
+        <img class="mk" src="images/logo-mark.svg" alt="">
+        <img class="wd" src="images/logo-word.svg" alt="حور الورود">
+      </a>
       <form class="search only-desktop" id="searchForm" role="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="searchInput" placeholder="ابحث عن بوكيه، فازة، هدية…" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="ابحث عن بوكيه، فازة، هدية…" autocomplete="off" aria-label="بحث">
       </form>
       <div class="header-actions">
-        <a href="#/fav" class="icon-btn" aria-label="المفضلة">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-          <span class="badge" data-fav-count hidden></span>
-        </a>
-        <a href="#/cart" class="icon-btn" aria-label="السلة">
-          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="badge" data-cart-count hidden></span>
-        </a>
+        <a href="#/fav" class="icon-btn only-desktop" aria-label="المفضلة"><i class="fa-solid fa-heart"></i><b class="badge" data-fav-count hidden></b></a>
+        <a href="#/cart" class="icon-btn" aria-label="السلة"><i class="fa-solid fa-bag-shopping"></i><b class="badge" data-cart-count hidden></b></a>
       </div>
     </div>
-    <nav class="catnav only-desktop" id="catnav"></nav>
+    <nav class="catnav only-desktop" id="catnav" aria-label="الأقسام"></nav>
   </header>
 
   <main id="app" tabindex="-1"></main>
 
   <footer class="footer" id="footer"></footer>
 
-  <!-- شريط التنقل السفلي للجوال -->
-  <nav class="bottomnav only-mobile" id="bottomnav">
-    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a>
-    <a href="#/categories" data-tab="categories"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>الأقسام</span></a>
-    <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>البحث</span></a>
-    <a href="#/fav" data-tab="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>المفضلة</span></a>
-    <a href="#/cart" data-tab="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>السلة</span><b class="badge" data-cart-count hidden></b></a>
+  <!-- شريط التبويب العائم (جوال) -->
+  <nav class="tabbar glass only-mobile" id="tabbar" aria-label="التنقل">
+    <a href="#/" data-tab="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a href="#/categories" data-tab="categories"><i class="fa-solid fa-table-cells-large"></i><span>الأقسام</span></a>
+    <a href="#/search" data-tab="search"><i class="fa-solid fa-magnifying-glass"></i><span>البحث</span></a>
+    <a href="#/fav" data-tab="fav"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+    <a href="#/cart" data-tab="cart"><i class="fa-solid fa-bag-shopping"></i><span>السلة</span><b class="badge" data-cart-count hidden></b></a>
   </nav>
 
-  <!-- قائمة جانبية للجوال -->
   <div class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-backdrop" data-close></div>
-    <aside class="drawer-panel">
-      <div class="drawer-head"><span class="logo-sm" id="drawerLogo"></span><button class="icon-btn" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <div id="drawerCats"></div>
+    <aside class="drawer-panel glass" aria-label="القائمة">
+      <div class="drawer-head"><img src="images/logo-word.svg" alt="حور الورود"><button class="icon-btn" data-close aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="drawerBody"></div>
     </aside>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
   <script src="js/products.js"></script>
