@@ -5,14 +5,14 @@
    - بدون صورة يرسم الموقع رسمة تلقائية بالألوان المحددة في art
    =========================================================== */
 window.CATEGORIES = [
-  { id: "bouquets",   name: "البوكيهات",     icon: "fa-spa",             tone: "#fbe4ea", desc: "تنسيقات مغلّفة بعناية لكل مناسبة" },
-  { id: "vases",      name: "الفازات",        icon: "fa-jar",             tone: "#fdeee3", desc: "ورود في فازات زجاجية وسيراميك" },
-  { id: "boxes",      name: "صناديق الورد",  icon: "fa-box-open",        tone: "#f1e3f4", desc: "بوكسات فاخرة تدوم أطول" },
-  { id: "birthday",   name: "عيد الميلاد",    icon: "fa-cake-candles",    tone: "#fdebe0", desc: "هدايا تفرّح صاحب اليوم" },
-  { id: "valentine",  name: "الفالنتاين",     icon: "fa-heart",           tone: "#fbe0e6", desc: "للي في القلب" },
-  { id: "graduation", name: "التخرّج",        icon: "fa-graduation-cap",  tone: "#ece6f6", desc: "احتفل بإنجازهم" },
-  { id: "newborn",    name: "المواليد",       icon: "fa-baby-carriage",   tone: "#f6e6f0", desc: "استقبال المولود الجديد" },
-  { id: "addons",     name: "إضافات",         icon: "fa-gift",            tone: "#f7ece4", desc: "شوكولاتة، بالونات، كروت" }
+  { id: "bouquets",   name: "البوكيهات",     icon: "bouquet",             tone: "#fbe4ea", desc: "تنسيقات مغلّفة بعناية لكل مناسبة" },
+  { id: "vases",      name: "الفازات",        icon: "vase",             tone: "#fdeee3", desc: "ورود في فازات زجاجية وسيراميك" },
+  { id: "boxes",      name: "صناديق الورد",  icon: "flowerbox",        tone: "#f1e3f4", desc: "بوكسات فاخرة تدوم أطول" },
+  { id: "birthday",   name: "عيد الميلاد",    icon: "cake",    tone: "#fdebe0", desc: "هدايا تفرّح صاحب اليوم" },
+  { id: "valentine",  name: "الفالنتاين",     icon: "valentine",           tone: "#fbe0e6", desc: "للي في القلب" },
+  { id: "graduation", name: "التخرّج",        icon: "cap",  tone: "#ece6f6", desc: "احتفل بإنجازهم" },
+  { id: "newborn",    name: "المواليد",       icon: "baby",   tone: "#f6e6f0", desc: "استقبال المولود الجديد" },
+  { id: "addons",     name: "إضافات",         icon: "gift",            tone: "#f7ece4", desc: "شوكولاتة، بالونات، كروت" }
 ];
 
 // لوحات ألوان الرسومات

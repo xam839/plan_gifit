@@ -13,10 +13,10 @@
   const hasSizes = p => !["choco", "single-balloon", "card", "teddy"].includes(p.art.type);
   const cutoff = S.sameDayCutoffHour > 12 ? `${S.sameDayCutoffHour - 12} م` : `${S.sameDayCutoffHour} ص`;
 
-  /* أيقونات Font Awesome — نمط واحد (solid) في كل الموقع */
-  const fa = (name, extra = "") => `<i class="fa-solid ${name} ${extra}" aria-hidden="true"></i>`;
+  /* أيقونات خطية موحّدة (Lucide + رسومات مخصّصة) — Font Awesome لشعارات التطبيقات فقط */
+  const fa = (name, extra = "") => `<svg class="ic ${extra}" viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[name] || ""}</svg>`;
   const fab = name => `<i class="fa-brands ${name}" aria-hidden="true"></i>`;
-  const PAY_ICONS = { cod: "fa-money-bill-wave", transfer: "fa-building-columns", link: "fa-credit-card" };
+  const PAY_ICONS = { cod: "cash", transfer: "bank", link: "card" };
 
   /* ---------------- storage ---------------- */
   const store = {
@@ -53,7 +53,7 @@
   let toastT;
   function toast(msg, link, warn) {
     const t = $("#toast");
-    t.innerHTML = `<span class="ok ${warn ? "warn" : ""}">${fa(warn ? "fa-exclamation" : "fa-check")}</span><span>${msg}</span>${link ? `<a href="${link[1]}">${link[0]}</a>` : ""}`;
+    t.innerHTML = `<span class="ok ${warn ? "warn" : ""}">${fa(warn ? "alert" : "check")}</span><span>${msg}</span>${link ? `<a href="${link[1]}">${link[0]}</a>` : ""}`;
     t.classList.add("show");
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2800);
   }
@@ -66,8 +66,8 @@
       <div class="media">
         <a href="#/p/${p.id}" aria-label="${esc(p.name)}">${productArt(p)}</a>
         ${p.badge ? `<span class="tag glass">${esc(p.badge)}</span>` : sale ? `<span class="tag sale">خصم ${sale}%</span>` : ""}
-        <button class="fav-btn glass ${fav ? "on" : ""}" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${fav}">${fa("fa-heart")}</button>
-        <button class="add-btn glass" data-add="${p.id}" aria-label="أضف ${esc(p.name)} للسلة">${fa("fa-plus")}</button>
+        <button class="fav-btn glass ${fav ? "on" : ""}" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${fav}">${fa("heart")}</button>
+        <button class="add-btn glass" data-add="${p.id}" aria-label="أضف ${esc(p.name)} للسلة">${fa("plus")}</button>
       </div>
       <a href="#/p/${p.id}" class="info">
         <span class="cat">${esc(cat(p.cats[0]).name)}</span>
@@ -78,10 +78,10 @@
 
   const emptyHTML = (icon, title, text, cta) => `<div class="empty"><div class="bubble">${fa(icon)}</div><h3>${title}</h3><p>${text}</p>${cta || ""}</div>`;
   const gridHTML = list => list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` :
-    emptyHTML("fa-magnifying-glass", "ما لقينا نتائج", "جرّب كلمة ثانية أو تصفّح الأقسام", `<a class="btn secondary" href="#/categories">تصفّح الأقسام</a>`);
+    emptyHTML("search", "ما لقينا نتائج", "جرّب كلمة ثانية أو تصفّح الأقسام", `<a class="btn secondary" href="#/categories">تصفّح الأقسام</a>`);
 
   const sectionHead = (title, sub, link) =>
-    `<div class="section-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${link ? `<a class="link" href="${link}">عرض الكل ${fa("fa-chevron-left")}</a>` : ""}</div>`;
+    `<div class="section-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${link ? `<a class="link" href="${link}">عرض الكل ${fa("chev-left")}</a>` : ""}</div>`;
 
   const occasionsHTML = () => `<div class="occasions">${CATS.map(c => `<a class="occ" href="#/c/${c.id}"><span class="tile" style="background:${c.tone}">${fa(c.icon)}</span>${c.name}</a>`).join("")}</div>`;
 
@@ -92,11 +92,11 @@
       return `
       <section class="hero wrap"><div class="hero-card">
         <div class="hero-text">
-          <span class="eyebrow glass">${fa("fa-truck-fast")} توصيل في نفس اليوم</span>
+          <span class="eyebrow glass">${fa("truck")} توصيل في نفس اليوم</span>
           <h1>ورد طازج<br><span class="grad-text">يحكي عنك</span></h1>
           <p>بوكيهات وفازات وصناديق ورد منسّقة يدوياً، مع كرت إهداء مجاني وتوصيل لين باب البيت.</p>
           <div class="hero-ctas">
-            <a href="#/c/bouquets" class="btn primary">تسوّق الآن ${fa("fa-arrow-left")}</a>
+            <a href="#/c/bouquets" class="btn primary">تسوّق الآن ${fa("arrow-left")}</a>
             <a href="#/categories" class="btn glassy">المناسبات</a>
           </div>
         </div>
@@ -107,7 +107,7 @@
       </div></section>
 
       <div class="wrap"><div class="features">
-        ${[["fa-truck-fast", "توصيل سريع", `نفس اليوم قبل ${cutoff}`], ["fa-seedling", "ورد طازج", "يوصلنا يومياً"], ["fa-envelope-open-text", "كرت إهداء مجاني", "اكتب رسالتك"], ["fa-calendar-days", "حدّد الموعد", "اليوم والساعة"]]
+        ${[["truck", "توصيل سريع", `نفس اليوم قبل ${cutoff}`], ["sprout", "ورد طازج", "يوصلنا يومياً"], ["mail", "كرت إهداء مجاني", "اكتب رسالتك"], ["calendar", "حدّد الموعد", "اليوم والساعة"]]
           .map(([i, b, s]) => `<div class="feature glass"><span class="ico">${fa(i)}</span><p style="margin:0"><b>${b}</b><span>${s}</span></p></div>`).join("")}
       </div></div>
 
@@ -117,10 +117,10 @@
         <div class="rail">${best.map(cardHTML).join("")}</div></section>
 
       <section class="wrap reveal"><div class="promo">
-        <span class="eyebrow">${fa("fa-heart")} الفالنتاين</span>
+        <span class="eyebrow">${fa("heart")} الفالنتاين</span>
         <h3>احجز هديتك من الحين</h3>
         <p>اختر يوم التوصيل ووقته، ونوصلها في اللحظة اللي تبيها بالضبط.</p>
-        <a href="#/c/valentine" class="btn">تسوّق الفالنتاين ${fa("fa-arrow-left")}</a>
+        <a href="#/c/valentine" class="btn">تسوّق الفالنتاين ${fa("arrow-left")}</a>
       </div></section>
 
       ${["bouquets", "vases", "boxes", "birthday"].map(id => {
@@ -136,7 +136,7 @@
     categories() {
       return `<div class="wrap"><div class="page-head"><h1>الأقسام</h1><p>اختر القسم أو المناسبة</p></div>
         <div class="cat-grid">
-          <a class="cat-tile dark" href="#/c/all"><span class="ico">${fa("fa-wand-magic-sparkles")}</span><div><b>كل المنتجات</b><span>${PRODUCTS.length} منتج</span></div></a>
+          <a class="cat-tile dark" href="#/c/all"><span class="ico">${fa("sparkles")}</span><div><b>كل المنتجات</b><span>${PRODUCTS.length} منتج</span></div></a>
           ${CATS.map(c => `<a class="cat-tile" href="#/c/${c.id}" style="background:${c.tone}"><span class="ico">${fa(c.icon)}</span><div><b>${c.name}</b><span>${PRODUCTS.filter(p => p.cats.includes(c.id)).length} منتج</span></div></a>`).join("")}
         </div></div>`;
     },
@@ -149,11 +149,11 @@
       if (sort === "low") list.sort((a, b) => a.price - b.price);
       if (sort === "high") list.sort((a, b) => b.price - a.price);
       return `<div class="wrap">
-        <div class="page-head"><nav class="crumbs"><a href="#/">الرئيسية</a>${fa("fa-chevron-left")}<a href="#/categories">الأقسام</a></nav>
+        <div class="page-head"><nav class="crumbs"><a href="#/">الرئيسية</a>${fa("chev-left")}<a href="#/categories">الأقسام</a></nav>
           <h1>${c.name}</h1><p>${c.desc}</p></div>
-        <div class="chips">${[{ id: "all", name: "الكل", icon: "fa-wand-magic-sparkles" }, ...CATS].map(x => `<a class="chip ${x.id === id ? "active" : ""}" href="#/c/${x.id}">${fa(x.icon)}${x.name}</a>`).join("")}</div>
+        <div class="chips">${[{ id: "all", name: "الكل", icon: "sparkles" }, ...CATS].map(x => `<a class="chip ${x.id === id ? "active" : ""}" href="#/c/${x.id}">${fa(x.icon)}${x.name}</a>`).join("")}</div>
         <div class="toolbar"><span class="count">${list.length} منتج</span>
-          <label class="select-wrap"><span class="sr-only">ترتيب</span>${fa("fa-chevron-down")}
+          <label class="select-wrap"><span class="sr-only">ترتيب</span>${fa("chev-down")}
           <select class="select" id="sortSel">
             <option value="def" ${sort === "def" ? "selected" : ""}>المميّز</option>
             <option value="low" ${sort === "low" ? "selected" : ""}>السعر: الأقل</option>
@@ -170,13 +170,13 @@
       const related = PRODUCTS.filter(x => x.id !== p.id && x.cats.some(k => p.cats.includes(k))).slice(0, 8);
       const fav = favs.includes(p.id);
       const flower = hasSizes(p);
-      const stepper = `<div class="stepper" data-qty><button type="button" data-d="1" aria-label="زيادة">${fa("fa-plus")}</button><span>1</span><button type="button" data-d="-1" aria-label="إنقاص">${fa("fa-minus")}</button></div>`;
+      const stepper = `<div class="stepper" data-qty><button type="button" data-d="1" aria-label="زيادة">${fa("plus")}</button><span>1</span><button type="button" data-d="-1" aria-label="إنقاص">${fa("minus")}</button></div>`;
       return `<div class="wrap">
         <div class="pdp">
           <div class="pdp-media">
             ${productArt(p)}
             ${p.badge ? `<span class="tag glass">${esc(p.badge)}</span>` : ""}
-            <button class="fav-btn glass ${fav ? "on" : ""}" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${fav}">${fa("fa-heart")}</button>
+            <button class="fav-btn glass ${fav ? "on" : ""}" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${fav}">${fa("heart")}</button>
           </div>
           <form class="pdp-info" id="pdpForm">
             <a class="cat" href="#/c/${c.id}">${fa(c.icon)} ${c.name}</a>
@@ -188,19 +188,19 @@
               <div class="segmented">${SIZES.map((s, i) => `<label><input type="radio" name="size" value="${s.id}" ${i === 0 ? "checked" : ""}><span class="seg">${s.label}<small>${s.add ? "+" + s.add + " " + S.currency : "أساسي"}</small></span></label>`).join("")}</div></div>
 
             <div class="opt"><div class="opt-label">أضف لهديتك <span>اختياري</span></div>
-              <div class="list">${addons.map(a => `<label class="row addon"><span class="thumb">${productArt(a)}</span><span class="n">${esc(a.name)}<small>+${a.price} ${S.currency}</small></span><span class="check"><input type="checkbox" name="addon" value="${a.id}"><span>${fa("fa-check")}</span></span></label>`).join("")}</div></div>` : ""}
+              <div class="list">${addons.map(a => `<label class="row addon"><span class="thumb">${productArt(a)}</span><span class="n">${esc(a.name)}<small>+${a.price} ${S.currency}</small></span><span class="check"><input type="checkbox" name="addon" value="${a.id}"><span>${fa("check")}</span></span></label>`).join("")}</div></div>` : ""}
 
             <div class="opt"><div class="opt-label">كرت الإهداء <span>مجاناً</span></div>
               <div class="fields"><div class="field"><label for="note">رسالتك</label>
               <textarea class="input" id="note" name="note" maxlength="200" placeholder="كل عام وأنتِ بخير يا أغلى الناس">${esc(draft.note || "")}</textarea></div>
               <div class="counter"><span id="noteCount">${(draft.note || "").length}</span>/200</div></div></div>
 
-            <div class="buy-row">${stepper}<button class="btn primary" type="submit">${fa("fa-bag-shopping")} أضف للسلة · <span data-total class="num">${fmt(p.price)}</span> ${S.currency}</button></div>
+            <div class="buy-row">${stepper}<button class="btn primary" type="submit">${fa("bag")} أضف للسلة · <span data-total class="num">${fmt(p.price)}</span> ${S.currency}</button></div>
 
             <div class="list perks">
-              <div class="row"><span class="ico">${fa("fa-truck-fast")}</span><span>توصيل في نفس اليوم للطلبات قبل ${cutoff}</span></div>
-              <div class="row"><span class="ico">${fa("fa-seedling")}</span><span>ورد طبيعي طازج — التنسيق قد يختلف قليلاً حسب الموسم</span></div>
-              <div class="row"><span class="ico">${fa("fa-gift")}</span><span>توصيل مجاني للطلبات فوق ${S.freeDeliveryOver} ${S.currency}</span></div>
+              <div class="row"><span class="ico">${fa("truck")}</span><span>توصيل في نفس اليوم للطلبات قبل ${cutoff}</span></div>
+              <div class="row"><span class="ico">${fa("sprout")}</span><span>ورد طبيعي طازج — التنسيق قد يختلف قليلاً حسب الموسم</span></div>
+              <div class="row"><span class="ico">${fa("gift")}</span><span>توصيل مجاني للطلبات فوق ${S.freeDeliveryOver} ${S.currency}</span></div>
             </div>
 
             <div class="cta-bar glass">${stepper}<button class="btn primary" type="submit">أضف للسلة · <span data-total class="num">${fmt(p.price)}</span> ${S.currency}</button></div>
@@ -211,7 +211,7 @@
     },
 
     cart() {
-      if (!cart.length) return `<div class="wrap">${emptyHTML("fa-bag-shopping", "سلتك فاضية", "أضف ورد يفرّح أحد تحبه", `<a class="btn primary" href="#/">ابدأ التسوق</a>`)}</div>`;
+      if (!cart.length) return `<div class="wrap">${emptyHTML("bag", "سلتك فاضية", "أضف ورد يفرّح أحد تحبه", `<a class="btn primary" href="#/">ابدأ التسوق</a>`)}</div>`;
       const sub = subtotal(), del = delivery(), left = Math.max(0, S.freeDeliveryOver - sub);
       return `<div class="wrap"><div class="page-head"><h1>السلة</h1><p>${cartCount()} منتجات</p></div>
         <div class="cart-layout">
@@ -221,15 +221,15 @@
               <div class="line-info"><h4>${esc(p.name)}</h4>
                 <div class="meta">${sz ? "الحجم: " + sz.label : esc(cat(p.cats[0]).name)}</div>
                 <div class="price">${money(lineUnit(l) * l.qty)}</div>
-                <div class="line-foot"><div class="stepper sm" data-line="${esc(l.key)}"><button type="button" data-d="1" aria-label="زيادة">${fa("fa-plus")}</button><span>${l.qty}</span><button type="button" data-d="-1" aria-label="إنقاص">${fa(l.qty === 1 ? "fa-trash-can" : "fa-minus")}</button></div></div>
+                <div class="line-foot"><div class="stepper sm" data-line="${esc(l.key)}"><button type="button" data-d="1" aria-label="زيادة">${fa("plus")}</button><span>${l.qty}</span><button type="button" data-d="-1" aria-label="إنقاص">${fa(l.qty === 1 ? "trash" : "minus")}</button></div></div>
               </div></div>`;
           }).join("")}</div>
           <aside class="summary glass"><h3>ملخص الطلب</h3>
-            <div class="progress">${left ? `باقي <b class="num">${moneyTxt(left)}</b> وتحصل على توصيل مجاني` : `${fa("fa-circle-check")} حصلت على توصيل مجاني`}<div class="bar"><i style="width:${Math.min(100, sub / S.freeDeliveryOver * 100)}%"></i></div></div>
+            <div class="progress">${left ? `باقي <b class="num">${moneyTxt(left)}</b> وتحصل على توصيل مجاني` : `${fa("check-circle")} حصلت على توصيل مجاني`}<div class="bar"><i style="width:${Math.min(100, sub / S.freeDeliveryOver * 100)}%"></i></div></div>
             <div class="sum-row"><span>المجموع</span><span>${money(sub)}</span></div>
             <div class="sum-row"><span>التوصيل</span><span>${del ? money(del) : "مجاني"}</span></div>
             <div class="sum-row total"><span>الإجمالي</span><span>${money(sub + del)}</span></div>
-            <a href="#/checkout" class="btn primary block" style="margin-top:var(--s5)">إتمام الطلب ${fa("fa-arrow-left")}</a>
+            <a href="#/checkout" class="btn primary block" style="margin-top:var(--s5)">إتمام الطلب ${fa("arrow-left")}</a>
             <a href="#/" class="btn secondary block" style="margin-top:var(--s2)">متابعة التسوق</a>
           </aside></div></div>`;
     },
@@ -246,7 +246,7 @@
       const dateOk = days.some(x => iso(x) === d.date);
       const sub = subtotal(), del = delivery();
       const field = (id, label, opts = {}) => `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" name="${id}" value="${esc(d[id])}" ${opts.attrs || ""}></div>`;
-      return `<div class="wrap"><div class="page-head"><nav class="crumbs"><a href="#/cart">السلة</a>${fa("fa-chevron-left")}<span>إتمام الطلب</span></nav><h1>إتمام الطلب</h1></div>
+      return `<div class="wrap"><div class="page-head"><nav class="crumbs"><a href="#/cart">السلة</a>${fa("chev-left")}<span>إتمام الطلب</span></nav><h1>إتمام الطلب</h1></div>
         <form class="cart-layout" id="checkoutForm" novalidate>
           <div class="steps">
             <div class="step-title"><b>1</b>بياناتك</div>
@@ -256,14 +256,14 @@
             </div>
 
             <div class="step-title"><b>2</b>المستلم والعنوان</div>
-            <div class="list"><label class="row"><span class="ico">${fa("fa-user")}</span>الهدية لي أنا<input type="checkbox" class="toggle" name="self" id="selfChk" ${d.self ? "checked" : ""}></label></div>
+            <div class="list"><label class="row"><span class="ico">${fa("user")}</span>الهدية لي أنا<input type="checkbox" class="toggle" name="self" id="selfChk" ${d.self ? "checked" : ""}></label></div>
             <div class="fields fgrid2" id="recipBox" ${d.self ? "hidden" : ""}>
               ${field("rName", "اسم المستلم")}
               ${field("rPhone", "جوال المستلم", { attrs: 'inputmode="tel" placeholder="05xxxxxxxx"' })}
             </div>
             <div class="fields">
               <div class="fgrid2">
-                <div class="field"><label for="city">المدينة</label><select class="input" id="city" name="city">${S.cities.map(c => `<option ${d.city === c ? "selected" : ""}>${c}</option>`).join("")}</select><span class="trail">${fa("fa-chevron-down")}</span></div>
+                <div class="field"><label for="city">المدينة</label><select class="input" id="city" name="city">${S.cities.map(c => `<option ${d.city === c ? "selected" : ""}>${c}</option>`).join("")}</select><span class="trail">${fa("chev-down")}</span></div>
                 ${field("district", "الحي", { attrs: "required" })}
               </div>
               ${field("address", "العنوان أو رابط الموقع (اختياري)", { attrs: 'placeholder="اسم الشارع أو رابط قوقل ماب"' })}
@@ -275,10 +275,10 @@
 
             <div class="step-title"><b>4</b>كرت الإهداء</div>
             <div class="fields"><div class="field"><label for="ckNote">الرسالة</label><textarea class="input" name="note" id="ckNote" maxlength="200" placeholder="اكتب رسالتك هنا…">${esc(d.note)}</textarea></div></div>
-            <div class="list"><label class="row"><span class="ico">${fa("fa-eye-slash")}</span>إخفاء اسمي عن المستلم<input type="checkbox" class="toggle" name="anon" ${d.anon ? "checked" : ""}></label></div>
+            <div class="list"><label class="row"><span class="ico">${fa("eye-off")}</span>إخفاء اسمي عن المستلم<input type="checkbox" class="toggle" name="anon" ${d.anon ? "checked" : ""}></label></div>
 
             <div class="step-title"><b>5</b>طريقة الدفع</div>
-            <div class="list">${S.paymentMethods.map((m, i) => `<label class="row radio-row"><input type="radio" name="pay" value="${m.id}" ${(d.pay ? d.pay === m.id : i === 0) ? "checked" : ""}><span class="ico">${fa(PAY_ICONS[m.id] || "fa-wallet")}</span><span class="n">${m.label}<small>${m.hint}</small></span><span class="rd"></span></label>`).join("")}</div>
+            <div class="list">${S.paymentMethods.map((m, i) => `<label class="row radio-row"><input type="radio" name="pay" value="${m.id}" ${(d.pay ? d.pay === m.id : i === 0) ? "checked" : ""}><span class="ico">${fa(PAY_ICONS[m.id] || "card")}</span><span class="n">${m.label}<small>${m.hint}</small></span><span class="rd"></span></label>`).join("")}</div>
             <div class="fields">${field("notes", "ملاحظات إضافية (اختياري)")}</div>
           </div>
 
@@ -293,9 +293,9 @@
     },
 
     done(no) {
-      return `<div class="wrap"><div class="done"><div class="ring">${fa("fa-check")}</div>
+      return `<div class="wrap"><div class="done"><div class="ring">${fa("check")}</div>
         <h1>تم استلام طلبك</h1><p>شكراً لك! وصلتنا تفاصيل الطلب على الواتساب، وبنتواصل معك لتأكيد الدفع والتوصيل.</p>
-        <div class="order-no glass">${fa("fa-receipt")} رقم الطلب #${esc(no)}</div><br>
+        <div class="order-no glass">${fa("receipt")} رقم الطلب #${esc(no)}</div><br>
         <a class="btn primary" href="#/">العودة للمتجر</a></div></div>`;
     },
 
@@ -305,7 +305,7 @@
       const n = norm(term);
       const res = term ? PRODUCTS.filter(p => norm(p.name + " " + p.desc + " " + p.cats.map(c => cat(c).name).join(" ")).includes(n)) : [];
       return `<div class="wrap search-page">
-        <form class="search" id="searchForm2" role="search">${fa("fa-magnifying-glass")}
+        <form class="search" id="searchForm2" role="search">${fa("search")}
           <input type="search" id="searchInput2" placeholder="ابحث عن بوكيه، فازة، هدية…" value="${esc(term)}" autocomplete="off" aria-label="بحث" enterkeyhint="search"></form>
         ${term ? `<p class="list-foot" style="padding:0 0 var(--s4)">${res.length} نتيجة لـ «${esc(term)}»</p>${gridHTML(res)}` :
           `<div class="opt-label">عمليات بحث شائعة</div><div class="suggest">${["جوري أحمر", "فازة", "بوكس", "عيد ميلاد", "تخرج", "شوكولاتة", "أوركيد", "بالون"].map(s => `<a class="chip" href="#/search?q=${encodeURIComponent(s)}">${s}</a>`).join("")}</div>
@@ -316,10 +316,10 @@
     fav() {
       const list = PRODUCTS.filter(p => favs.includes(p.id));
       return `<div class="wrap"><div class="page-head"><h1>المفضلة</h1><p>${list.length ? list.length + " منتج محفوظ" : "&nbsp;"}</p></div>
-        ${list.length ? gridHTML(list) : emptyHTML("fa-heart", "ما عندك مفضلة للحين", "اضغط على القلب في أي منتج عشان تحفظه هنا", `<a class="btn primary" href="#/">تصفّح المنتجات</a>`)}</div>`;
+        ${list.length ? gridHTML(list) : emptyHTML("heart", "ما عندك مفضلة للحين", "اضغط على القلب في أي منتج عشان تحفظه هنا", `<a class="btn primary" href="#/">تصفّح المنتجات</a>`)}</div>`;
     },
 
-    notfound() { return `<div class="wrap">${emptyHTML("fa-compass", "الصفحة غير موجودة", "يمكن الرابط تغيّر أو انحذف", `<a class="btn primary" href="#/">الرئيسية</a>`)}</div>`; }
+    notfound() { return `<div class="wrap">${emptyHTML("compass", "الصفحة غير موجودة", "يمكن الرابط تغيّر أو انحذف", `<a class="btn primary" href="#/">الرئيسية</a>`)}</div>`; }
   };
 
   /* ---------------- router ---------------- */
@@ -449,8 +449,8 @@
       const p = byId(add.dataset.add);
       addToCart(p.id, { size: hasSizes(p) ? "std" : null });
       haptic();
-      add.classList.add("done"); add.innerHTML = fa("fa-check");
-      setTimeout(() => { add.classList.remove("done"); add.innerHTML = fa("fa-plus"); }, 1400);
+      add.classList.add("done"); add.innerHTML = fa("check");
+      setTimeout(() => { add.classList.remove("done"); add.innerHTML = fa("plus"); }, 1400);
       toast(`${esc(p.name)} انضاف للسلة`, ["السلة", "#/cart"]);
       return;
     }
@@ -489,13 +489,13 @@
   /* ---------------- static chrome ---------------- */
   $("#catnav").innerHTML = `<a href="#/c/all" data-cat="all">كل المنتجات</a>` + CATS.map(c => `<a href="#/c/${c.id}" data-cat="${c.id}">${c.name}</a>`).join("");
   $("#drawerBody").innerHTML =
-    `<div class="list"><a class="row" href="#/"><span class="ico">${fa("fa-house")}</span>الرئيسية<span class="chev">${fa("fa-chevron-left")}</span></a></div>
+    `<div class="list"><a class="row" href="#/"><span class="ico">${fa("house")}</span>الرئيسية<span class="chev">${fa("chev-left")}</span></a></div>
      <div class="list-title">الأقسام</div>
-     <div class="list">${CATS.map(c => `<a class="row" href="#/c/${c.id}"><span class="ico">${fa(c.icon)}</span>${c.name}<span class="chev">${fa("fa-chevron-left")}</span></a>`).join("")}</div>
+     <div class="list">${CATS.map(c => `<a class="row" href="#/c/${c.id}"><span class="ico">${fa(c.icon)}</span>${c.name}<span class="chev">${fa("chev-left")}</span></a>`).join("")}</div>
      <div class="list-title">تواصل معنا</div>
      <div class="list">
-       <a class="row" href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener"><span class="ico" style="background:#25a35a">${fab("fa-whatsapp")}</span>واتساب<span class="chev">${fa("fa-chevron-left")}</span></a>
-       <a class="row" href="tel:${S.phone}"><span class="ico">${fa("fa-phone")}</span>اتصل بنا<span class="chev">${fa("fa-chevron-left")}</span></a>
+       <a class="row" href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener"><span class="ico" style="background:#25a35a">${fab("fa-whatsapp")}</span>واتساب<span class="chev">${fa("chev-left")}</span></a>
+       <a class="row" href="tel:${S.phone}"><span class="ico">${fa("phone")}</span>اتصل بنا<span class="chev">${fa("chev-left")}</span></a>
      </div>`;
   $("#footer").innerHTML = `<div class="wrap"><div class="cols">
       <div class="about"><img src="images/logo-full.png" alt="${S.name}" width="80" height="64"><p style="margin:0;max-width:320px">${S.tagline}. كل تنسيق يُجهّز يدوياً بنفس يوم التوصيل.</p>
@@ -511,6 +511,7 @@
         <div class="pay-icons" aria-label="طرق الدفع"><span class="mada">mada</span>${fab("fa-cc-apple-pay")}${fab("fa-cc-visa")}${fab("fa-cc-mastercard")}</div></div>
     </div><div class="copy">© ${new Date().getFullYear()} ${S.name} · ${S.nameEn}</div></div>`;
 
+  $$("[data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", fa(el.dataset.ic)));
   window.addEventListener("hashchange", route);
   updateBadges();
   route();
