@@ -10,7 +10,10 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const byId = id => PRODUCTS.find(p => p.id === +id);
   const cat = id => CATS.find(c => c.id === id);
-  const hasSizes = p => !["choco", "single-balloon", "card", "teddy"].includes(p.art.type);
+  const hasSizes = p => !p.cats.includes("addons");
+  const catCount = id => PRODUCTS.filter(p => p.cats.includes(id)).length;
+  const liveCats = () => CATS.filter(c => catCount(c.id));
+  const catPhoto = id => (PRODUCTS.find(p => p.cats.includes(id) && p.photos) || {}).photos?.[0];
   const cutoff = S.sameDayCutoffHour > 12 ? `${S.sameDayCutoffHour - 12} م` : `${S.sameDayCutoffHour} ص`;
 
   /* أيقونات خطية موحّدة (Lucide + رسومات مخصّصة) — Font Awesome لشعارات التطبيقات فقط */
@@ -83,12 +86,14 @@
   const sectionHead = (title, sub, link) =>
     `<div class="section-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${link ? `<a class="link" href="${link}">عرض الكل ${fa("chev-left")}</a>` : ""}</div>`;
 
-  const occasionsHTML = () => `<div class="occasions">${CATS.map(c => `<a class="occ" href="#/c/${c.id}"><span class="tile" style="background:${c.tone}">${fa(c.icon)}</span>${c.name}</a>`).join("")}</div>`;
+  const occasionsHTML = () => `<div class="occasions">${liveCats().map(c => `<a class="occ" href="#/c/${c.id}"><span class="tile" style="background:${c.tone}">${fa(c.icon)}</span>${c.name}</a>`).join("")}</div>`;
 
   /* ---------------- pages ---------------- */
   const pages = {
     home() {
-      const best = PRODUCTS.filter(p => p.badge || p.oldPrice).slice(0, 8);
+      let best = PRODUCTS.filter(p => p.badge || p.oldPrice).slice(0, 8);
+      if (best.length < 4) best = PRODUCTS.slice(0, 8);
+      const heroA = byId(2) || PRODUCTS[0], heroB = byId(4) || PRODUCTS[1] || PRODUCTS[0];
       return `
       <section class="hero wrap"><div class="hero-card">
         <div class="hero-text">
@@ -101,8 +106,8 @@
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="frame glass f1"><div>${productArt(byId(1))}</div></div>
-          <div class="frame glass f2"><div>${productArt(byId(13))}</div></div>
+          <div class="frame glass f1"><div>${productArt(heroA, { eager: true, sizes: "(min-width: 960px) 260px, 44vw" })}</div></div>
+          <div class="frame glass f2"><div>${productArt(heroB, { eager: true, sizes: "(min-width: 960px) 240px, 40vw" })}</div></div>
         </div>
       </div></section>
 
@@ -123,21 +128,22 @@
         <a href="#/c/valentine" class="btn">تسوّق الفالنتاين ${fa("arrow-left")}</a>
       </div></section>
 
-      ${["bouquets", "vases", "boxes", "birthday"].map(id => {
+      ${["vases", "bouquets", "newborn", "birthday", "boxes"].filter(id => catCount(id) >= 2).map(id => {
         const c = cat(id);
         return `<section class="section wrap reveal">${sectionHead(c.name, c.desc, `#/c/${id}`)}
           <div class="rail">${PRODUCTS.filter(p => p.cats.includes(id)).map(cardHTML).join("")}</div></section>`;
       }).join("")}
 
-      <section class="section wrap reveal">${sectionHead("كمّل هديتك", "إضافات تخلي الهدية أحلى", "#/c/addons")}
-        <div class="rail">${PRODUCTS.filter(p => p.cats[0] === "addons").map(cardHTML).join("")}</div></section>`;
+      ${catCount("addons") ? `<section class="section wrap reveal">${sectionHead("كمّل هديتك", "إضافات تخلي الهدية أحلى", "#/c/addons")}
+        <div class="rail">${PRODUCTS.filter(p => p.cats[0] === "addons").map(cardHTML).join("")}</div></section>` : ""}`;
     },
 
     categories() {
       return `<div class="wrap"><div class="page-head"><h1>الأقسام</h1><p>اختر القسم أو المناسبة</p></div>
         <div class="cat-grid">
           <a class="cat-tile dark" href="#/c/all"><span class="ico">${fa("sparkles")}</span><div><b>كل المنتجات</b><span>${PRODUCTS.length} منتج</span></div></a>
-          ${CATS.map(c => `<a class="cat-tile" href="#/c/${c.id}" style="background:${c.tone}"><span class="ico">${fa(c.icon)}</span><div><b>${c.name}</b><span>${PRODUCTS.filter(p => p.cats.includes(c.id)).length} منتج</span></div></a>`).join("")}
+          ${CATS.map(c => { const ph = catPhoto(c.id), n = catCount(c.id);
+            return `<a class="cat-tile ${ph ? "photo" : "soon"}" href="#/c/${c.id}" style="background:${c.tone}">${ph ? photoImg(ph, "", { sizes: "(min-width: 960px) 280px, 46vw" }) : ""}<span class="ico">${fa(c.icon)}</span><div><b>${c.name}</b><span>${n ? n + " منتج" : "قريباً"}</span></div></a>`; }).join("")}
         </div></div>`;
     },
 
@@ -151,7 +157,7 @@
       return `<div class="wrap">
         <div class="page-head"><nav class="crumbs"><a href="#/">الرئيسية</a>${fa("chev-left")}<a href="#/categories">الأقسام</a></nav>
           <h1>${c.name}</h1><p>${c.desc}</p></div>
-        <div class="chips">${[{ id: "all", name: "الكل", icon: "sparkles" }, ...CATS].map(x => `<a class="chip ${x.id === id ? "active" : ""}" href="#/c/${x.id}">${fa(x.icon)}${x.name}</a>`).join("")}</div>
+        <div class="chips">${[{ id: "all", name: "الكل", icon: "sparkles" }, ...liveCats()].map(x => `<a class="chip ${x.id === id ? "active" : ""}" href="#/c/${x.id}">${fa(x.icon)}${x.name}</a>`).join("")}</div>
         <div class="toolbar"><span class="count">${list.length} منتج</span>
           <label class="select-wrap"><span class="sr-only">ترتيب</span>${fa("chev-down")}
           <select class="select" id="sortSel">
@@ -159,7 +165,7 @@
             <option value="low" ${sort === "low" ? "selected" : ""}>السعر: الأقل</option>
             <option value="high" ${sort === "high" ? "selected" : ""}>السعر: الأعلى</option>
           </select></label></div>
-        ${gridHTML(list)}</div>`;
+        ${list.length ? gridHTML(list) : emptyHTML(c.icon || "flower", "قريباً", "نجهّز تنسيقات هذا القسم، تابعنا قريباً", `<a class="btn secondary" href="#/c/all">تصفّح كل المنتجات</a>`)}</div>`;
     },
 
     product(id) {
@@ -174,7 +180,7 @@
       return `<div class="wrap">
         <div class="pdp">
           <div class="pdp-media">
-            ${productArt(p)}
+            ${productGallery(p)}
             ${p.badge ? `<span class="tag glass">${esc(p.badge)}</span>` : ""}
             <button class="fav-btn glass ${fav ? "on" : ""}" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${fav}">${fa("heart")}</button>
           </div>
@@ -187,8 +193,8 @@
             ${flower ? `<div class="opt"><div class="opt-label">الحجم <span>يزيد عدد الورد مع الحجم</span></div>
               <div class="segmented">${SIZES.map((s, i) => `<label><input type="radio" name="size" value="${s.id}" ${i === 0 ? "checked" : ""}><span class="seg">${s.label}<small>${s.add ? "+" + s.add + " " + S.currency : "أساسي"}</small></span></label>`).join("")}</div></div>
 
-            <div class="opt"><div class="opt-label">أضف لهديتك <span>اختياري</span></div>
-              <div class="list">${addons.map(a => `<label class="row addon"><span class="thumb">${productArt(a)}</span><span class="n">${esc(a.name)}<small>+${a.price} ${S.currency}</small></span><span class="check"><input type="checkbox" name="addon" value="${a.id}"><span>${fa("check")}</span></span></label>`).join("")}</div></div>` : ""}
+            ${addons.length ? `<div class="opt"><div class="opt-label">أضف لهديتك <span>اختياري</span></div>
+              <div class="list">${addons.map(a => `<label class="row addon"><span class="thumb">${productArt(a)}</span><span class="n">${esc(a.name)}<small>+${a.price} ${S.currency}</small></span><span class="check"><input type="checkbox" name="addon" value="${a.id}"><span>${fa("check")}</span></span></label>`).join("")}</div></div>` : ""}` : ""}
 
             <div class="opt"><div class="opt-label">كرت الإهداء <span>مجاناً</span></div>
               <div class="fields"><div class="field"><label for="note">رسالتك</label>
@@ -374,6 +380,13 @@
 
     if (kind === "p") {
       const p = byId(id); if (!p) return;
+      const gal = $("[data-gallery]");
+      if (gal) {
+        const track = $(".slides", gal), dots = $$(".dots button", gal);
+        const set = i => dots.forEach((d, j) => d.setAttribute("aria-selected", i === j));
+        track.addEventListener("scroll", () => set(Math.round(Math.abs(track.scrollLeft) / track.clientWidth)), { passive: true });
+        dots.forEach(d => d.addEventListener("click", () => track.scrollTo({ left: -d.dataset.i * track.clientWidth * (document.dir === "rtl" ? 1 : -1), behavior: "smooth" })));
+      }
       const form = $("#pdpForm");
       let qty = 1;
       const refresh = () => {
@@ -487,11 +500,11 @@
   addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 4), { passive: true });
 
   /* ---------------- static chrome ---------------- */
-  $("#catnav").innerHTML = `<a href="#/c/all" data-cat="all">كل المنتجات</a>` + CATS.map(c => `<a href="#/c/${c.id}" data-cat="${c.id}">${c.name}</a>`).join("");
+  $("#catnav").innerHTML = `<a href="#/c/all" data-cat="all">كل المنتجات</a>` + liveCats().map(c => `<a href="#/c/${c.id}" data-cat="${c.id}">${c.name}</a>`).join("");
   $("#drawerBody").innerHTML =
     `<div class="list"><a class="row" href="#/"><span class="ico">${fa("house")}</span>الرئيسية<span class="chev">${fa("chev-left")}</span></a></div>
      <div class="list-title">الأقسام</div>
-     <div class="list">${CATS.map(c => `<a class="row" href="#/c/${c.id}"><span class="ico">${fa(c.icon)}</span>${c.name}<span class="chev">${fa("chev-left")}</span></a>`).join("")}</div>
+     <div class="list">${liveCats().map(c => `<a class="row" href="#/c/${c.id}"><span class="ico">${fa(c.icon)}</span>${c.name}<span class="chev">${fa("chev-left")}</span></a>`).join("")}</div>
      <div class="list-title">تواصل معنا</div>
      <div class="list">
        <a class="row" href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener"><span class="ico" style="background:#25a35a">${fab("fa-whatsapp")}</span>واتساب<span class="chev">${fa("chev-left")}</span></a>
@@ -505,7 +518,7 @@
           <a href="${S.tiktok}" target="_blank" rel="noopener" aria-label="تيك توك">${fab("fa-tiktok")}</a>
           <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" aria-label="واتساب">${fab("fa-whatsapp")}</a>
         </div></div>
-      <div><h4>الأقسام</h4>${CATS.slice(0, 5).map(c => `<a href="#/c/${c.id}">${c.name}</a>`).join("")}</div>
+      <div><h4>الأقسام</h4>${liveCats().slice(0, 6).map(c => `<a href="#/c/${c.id}">${c.name}</a>`).join("")}</div>
       <div><h4>حسابي</h4><a href="#/cart">السلة</a><a href="#/fav">المفضلة</a><a href="#/search">البحث</a></div>
       <div><h4>تواصل معنا</h4><a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener">واتساب</a><a href="tel:${S.phone}" dir="ltr" style="text-align:right">${S.phone}</a>
         <div class="pay-icons" aria-label="طرق الدفع"><span class="mada">mada</span>${fab("fa-cc-apple-pay")}${fab("fa-cc-visa")}${fab("fa-cc-mastercard")}</div></div>
