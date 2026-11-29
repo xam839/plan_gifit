@@ -27,3 +27,10 @@
 | `images/` | ضع صور المنتجات الحقيقية هنا، وأضف `image: "images/xxx.jpg"` للمنتج |
 
 > بدون صورة، يرسم الموقع للمنتج رسمة تلقائية بألوانه.
+
+## النشر (PythonAnywhere)
+- الرابط: https://portzone.waqqad.sa
+- الملفات على السيرفر: `/home/portfifa/hoor`
+- ملف التشغيل: `deploy/pythonanywhere_wsgi.py` (منسوخ إلى `/var/www/portzone_waqqad_sa_wsgi.py`)
+- إعدادات التطبيق السابق محفوظة على السيرفر في `/home/portfifa/backups/portzone_wsgi_before_hoor.py`، وكوده ما زال في `/home/portfifa/mysite`
+- لنشر أي تعديل: `./deploy/deploy.sh`
