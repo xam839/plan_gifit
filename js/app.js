@@ -86,6 +86,23 @@
   const sectionHead = (title, sub, link) =>
     `<div class="section-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${link ? `<a class="link" href="${link}">عرض الكل ${fa("chev-left")}</a>` : ""}</div>`;
 
+  /* لكل قسم صورة مفرّغة مختلفة قدر الإمكان */
+  const catCutouts = () => {
+    const used = new Set(), out = {};
+    liveCats().forEach(c => {
+      const list = PRODUCTS.filter(p => p.cats.includes(c.id) && p.cutout);
+      const pick = list.find(p => !used.has(p.cutout)) || list[0];
+      if (pick) { out[c.id] = pick.cutout; used.add(pick.cutout); }
+    });
+    return out;
+  };
+  const catCardsHTML = () => {
+    const cuts = catCutouts();
+    return `<div class="cat-rail">${liveCats().map(c => `<a class="cat-card" href="#/c/${c.id}" style="--tone:${c.tone}">
+      <span class="cc-text"><b>${c.name}</b><span>${catCount(c.id)} منتج ${fa("chev-left")}</span></span>
+      ${cuts[c.id] ? `<img src="images/cutouts/${cuts[c.id]}.webp" alt="" loading="lazy" decoding="async">` : `<span class="cc-ic">${fa(c.icon)}</span>`}
+    </a>`).join("")}</div>`;
+  };
   const occasionsHTML = () => `<div class="occasions">${liveCats().map(c => `<a class="occ" href="#/c/${c.id}"><span class="tile" style="background:${c.tone}">${fa(c.icon)}</span>${c.name}</a>`).join("")}</div>`;
 
   /* ---------------- pages ---------------- */
@@ -93,7 +110,6 @@
     home() {
       let best = PRODUCTS.filter(p => p.badge || p.oldPrice).slice(0, 8);
       if (best.length < 4) best = PRODUCTS.slice(0, 8);
-      const heroA = byId(2) || PRODUCTS[0], heroB = byId(4) || PRODUCTS[1] || PRODUCTS[0];
       return `
       <section class="hero wrap"><div class="hero-card">
         <div class="hero-text">
@@ -105,9 +121,13 @@
             <a href="#/categories" class="btn glassy">المناسبات</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="frame glass f1"><div>${productArt(heroA, { eager: true, sizes: "(min-width: 960px) 260px, 44vw" })}</div></div>
-          <div class="frame glass f2"><div>${productArt(heroB, { eager: true, sizes: "(min-width: 960px) 240px, 40vw" })}</div></div>
+        <div class="stage" aria-hidden="true">
+          <span class="halo"></span><span class="floor"></span>
+          <img class="c c1" src="images/cutouts/vase-pink.webp" alt="" fetchpriority="high">
+          <img class="c c3" src="images/cutouts/vase-bushra.webp" alt="" fetchpriority="high">
+          <img class="c c2" src="images/cutouts/bouquet-red.webp" alt="" fetchpriority="high">
+          <span class="float-chip glass fc1"><span class="ico">${fa("truck")}</span><span><b>توصيل اليوم</b><small>قبل ${cutoff}</small></span></span>
+          <span class="float-chip glass fc2"><span class="ico">${fa("sprout")}</span><span><b>طازج يومياً</b><small>تنسيق يدوي</small></span></span>
         </div>
       </div></section>
 
@@ -116,7 +136,7 @@
           .map(([i, b, s]) => `<div class="feature glass"><span class="ico">${fa(i)}</span><p style="margin:0"><b>${b}</b><span>${s}</span></p></div>`).join("")}
       </div></div>
 
-      <section class="section wrap reveal">${sectionHead("تسوّق حسب المناسبة", "لكل مناسبة وردها")}${occasionsHTML()}</section>
+      <section class="section wrap reveal">${sectionHead("تسوّق حسب المناسبة", "لكل مناسبة وردها", "#/categories")}${catCardsHTML()}</section>
 
       <section class="section wrap reveal">${sectionHead("الأكثر طلباً", "اختيارات عملائنا المفضلة", "#/c/all")}
         <div class="rail">${best.map(cardHTML).join("")}</div></section>

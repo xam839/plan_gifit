@@ -2,7 +2,8 @@
    الأقسام والمنتجات (مؤقتاً هنا — لاحقاً تُدار من لوحة المدير)
    - photos: أسماء الصور في images/products بدون الامتداد
      (لكل صورة نسختان: name.webp بعرض 1200 و name-sm.webp بعرض 600)
-   - أول صورة هي الغلاف، والباقي يظهر كمعرض في صفحة المنتج
+   - أول صورة هي الغلاف (نسخة "استوديو" بخلفية ناعمة)، والباقي يظهر كمعرض في صفحة المنتج
+   - cutout: صورة مفرّغة الخلفية في images/cutouts تُستخدم في الهيرو وبطاقات الأقسام
    =========================================================== */
 window.CATEGORIES = [
   { id: "bouquets",   name: "البوكيهات",     icon: "bouquet",             tone: "#fbe4ea", desc: "تنسيقات مغلّفة بعناية لكل مناسبة" },
@@ -20,22 +21,22 @@ window.CATEGORIES = [
 window.PRODUCTS = [
   {
     id: 1, name: "فازة بشائر", cats: ["vases", "getwell"], price: 450, badge: "الأكثر طلباً",
-    photos: ["vase-bushra"],
+    photos: ["vase-bushra-studio", "vase-bushra"], cutout: "vase-bushra",
     desc: "تنسيق فاخر من الجوري الأبيض والأصفر والخوخي مع الليليوم والجربرا والأقحوان، في فازة زجاجية مبطّنة بورق الشجر. هدية مثالية لتهنئة السلامة والزيارات."
   },
   {
     id: 2, name: "بوكيه الجوري الأحمر", cats: ["bouquets", "valentine", "birthday"], price: 320, oldPrice: 360,
-    photos: ["bouquet-red"],
+    photos: ["bouquet-red-studio", "bouquet-red"], cutout: "bouquet-red",
     desc: "قرابة 30 وردة جوري حمراء طبيعية، بتغليف بيج ناعم وشريطة عنابية من الساتان. كلاسيكي ويقول كل شيء."
   },
   {
     id: 3, name: "تنسيق ترحيب المولود", cats: ["newborn", "getwell"], price: 520, badge: "جديد",
-    photos: ["newborn-white", "newborn-white-2"],
+    photos: ["newborn-white-studio", "newborn-white", "newborn-white-2"], cutout: "newborn-white",
     desc: "ليليوم أبيض وجربرا وجوري كريمي مع الأوكالبتوس، في قاعدة مغلّفة بالساتان التركوازي. يتوفر باللون الوردي للمولودة."
   },
   {
     id: 4, name: "فازة الوردي الحالم", cats: ["vases", "birthday"], price: 480,
-    photos: ["vase-pink"],
+    photos: ["vase-pink-studio", "vase-pink"], cutout: "vase-pink",
     desc: "جوري وردي وأبيض مع الأقحوان البنفسجي والليليوم والجربرا وزهرة المنثور، في فازة زجاجية. ألوان ناعمة تفرّح."
   }
 ];
